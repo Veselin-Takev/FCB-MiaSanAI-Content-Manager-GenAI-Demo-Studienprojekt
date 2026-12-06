@@ -589,8 +589,8 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
 
                 <p className="text-[9.5px] text-slate-500 leading-relaxed font-mono">
                   {language === "de" 
-                    ? "GKE Bindung: Der K8s Service Account 'external-secrets/external-secrets' ist über Workload Identity mit dem GCP GSA 'miasanai-gke-eso-sa@ais-europe-west2-031976db4a174.iam.gserviceaccount.com' verknüpft."
-                    : "GKE Binding: The K8s service account 'external-secrets/external-secrets' is associated via Workload Identity with GCP GSA 'miasanai-gke-eso-sa@ais-europe-west2-031976db4a174.iam.gserviceaccount.com'."}
+                    ? "GKE Bindung: Der K8s Service Account 'external-secrets/external-secrets' ist über Workload Identity mit dem GCP GSA 'miasanai-gke-eso-sa@your-gke-project.iam.gserviceaccount.com' verknüpft."
+                    : "GKE Binding: The K8s service account 'external-secrets/external-secrets' is associated via Workload Identity with GCP GSA 'miasanai-gke-eso-sa@your-gke-project.iam.gserviceaccount.com'."}
                 </p>
               </div>
             ) : (
@@ -631,8 +631,8 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
 
                 <p className="text-[9.5px] text-slate-500 leading-relaxed font-mono">
                   {language === "de" 
-                    ? "IAM-Policy: Die Rolle 'roles/secretmanager.secretAccessor' ist exklusiv für den Service-Account 'miasanai-run-sa@fcb-media-prod.iam.gserviceaccount.com' auf das Secret 'FAL_API_KEY' gebunden."
-                    : "IAM Policy: The 'roles/secretmanager.secretAccessor' role is bound exclusively to the 'miasanai-run-sa@fcb-media-prod.iam.gserviceaccount.com' service account on secret 'FAL_API_KEY'."}
+                    ? "IAM-Policy: Die Rolle 'roles/secretmanager.secretAccessor' ist exklusiv für den Service-Account 'miasanai-run-sa@your-gcp-project.iam.gserviceaccount.com' auf das Secret 'FAL_API_KEY' gebunden."
+                    : "IAM Policy: The 'roles/secretmanager.secretAccessor' role is bound exclusively to the 'miasanai-run-sa@your-gcp-project.iam.gserviceaccount.com' service account on secret 'FAL_API_KEY'."}
                 </p>
               </div>
             )}
@@ -736,7 +736,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
               <span className="text-[9px] text-slate-500 uppercase tracking-wide block">Active Profile</span>
               <div className="p-2 bg-slate-950 border border-slate-850 rounded-lg flex items-center justify-between text-[10px]">
                 <span className="text-slate-400">{language === "de" ? "Aktiver Account:" : "Target User:"}</span>
-                <span className="text-slate-300 font-bold">veselintakev@fcb.de</span>
+                <span className="text-slate-300 font-bold">user@example.com</span>
               </div>
             </div>
           </div>
