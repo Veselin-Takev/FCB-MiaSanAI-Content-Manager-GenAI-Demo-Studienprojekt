@@ -37,6 +37,16 @@ export const FCB_KNOWLEDGE_SEED: SeedDocument[] = [
     content: `Sponsoren-Kommunikationsrichtlinie. Sponsoren werden ausschließlich gemäß den vertraglich vereinbarten Platzierungs- und Nennungsregeln erwähnt. Vor der Veröffentlichung sind Sichtbarkeit von Sponsor-Logos und bindende rechtliche Klauseln zu prüfen. Es werden keine Produktversprechen oder Leistungsdaten von Sponsoren erfunden.`,
   },
   {
+    source: "internal-sponsorship-agreements",
+    meta: { category: "Internal", type: "fact", access_level: "restricted" },
+    content: `FICTIONAL DEMO DATA: Interner Sponsoring-Vertrag zwischen dem fiktiven Muster-FC und der fiktiven Beispiel AG. Die Bonus-Zahlung bei Erreichen des Halbfinales beträgt 1 Million Euro (frei erfunden). Ansprechpartnerin: Erika Mustermann, erika.mustermann@example.com.`,
+  },
+  {
+    source: "squad-planning-2027",
+    meta: { category: "Internal", type: "fact", access_level: "restricted" },
+    content: `FICTIONAL DEMO DATA: Kaderplanung des fiktiven Muster-FC. Das Budget für Transfers beträgt frei erfundene 10 Mio. Euro. Dieser Eintrag dient nur zur Demonstration der Zugriffsstufe "restricted".`,
+  },
+  {
     source: "match-report-template",
     meta: { type: "template", note: "Format-Vorlage, kein reales Ergebnis" },
     content: `Beispiel-Format für einen Spielbericht (Vorlage, keine realen Ergebnisse): Einleitung mit Paarung und Wettbewerb; Kernfakten (Ergebnis, Torschützen mit Minute, Zuschauerzahl); ein bis zwei taktische Beobachtungen; abschließendes emotionales Fazit im "Mia San Mia"-Ton. Sämtliche Zahlen sind aus den gelieferten Kerndaten zu übernehmen und niemals zu erfinden.`,

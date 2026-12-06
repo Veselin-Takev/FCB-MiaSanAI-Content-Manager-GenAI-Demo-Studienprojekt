@@ -1,6 +1,6 @@
 # ☸️ GKE Enterprise Integration: Python Secret File Loader (ESO)
 
-Diese Dokumentation beschreibt, wie du dein Python-Schlüsselfile (.py) aus dem Google Cloud Secret Manager (`projects/project-0f0650fd-50cf-4f08-86c/secrets/Keys`) vollautomatisch und sicher in deiner Google Kubernetes Engine (GKE) Enterprise-Infrastruktur einbindest.
+Diese Dokumentation beschreibt, wie du dein Python-Schlüsselfile (.py) aus dem Google Cloud Secret Manager (`projects/YOUR_PROJECT_ID/secrets/Keys`) vollautomatisch und sicher in deiner Google Kubernetes Engine (GKE) Enterprise-Infrastruktur einbindest.
 
 ---
 
@@ -28,29 +28,29 @@ helm install external-secrets external-secrets/external-secrets \
 ```
 
 ### 2. GKE Workload Identity konfigurieren
-Konfiguriere die sichere, schlüssellose GCP-Authentifizierung für dein Projekt `project-0f0650fd-50cf-4f08-86c`:
+Konfiguriere die sichere, schlüssellose GCP-Authentifizierung für dein Projekt `YOUR_PROJECT_ID`:
 
 1. **Erstelle einen IAM Service Account (GSA) in GCP:**
    ```bash
    gcloud iam service-accounts create miasanai-gke-sa \
-       --project="project-0f0650fd-50cf-4f08-86c"
+       --project="YOUR_PROJECT_ID"
    ```
 
 2. **Gib dem GSA Zugriff auf dein Secret `Keys`:**
    ```bash
    gcloud secrets add-iam-policy-binding "Keys" \
-       --project="project-0f0650fd-50cf-4f08-86c" \
-       --member="serviceAccount:miasanai-gke-sa@project-0f0650fd-50cf-4f08-86c.iam.gserviceaccount.com" \
+       --project="YOUR_PROJECT_ID" \
+       --member="serviceAccount:miasanai-gke-sa@YOUR_PROJECT_ID.iam.gserviceaccount.com" \
        --role="roles/secretmanager.secretAccessor"
    ```
 
 3. **Verknüpfe den Kubernetes-Service-Account von ESO über Workload Identity:**
    ```bash
    gcloud iam service-accounts add-iam-policy-binding \
-       miasanai-gke-sa@project-0f0650fd-50cf-4f08-86c.iam.gserviceaccount.com \
-       --project="project-0f0650fd-50cf-4f08-86c" \
+       miasanai-gke-sa@YOUR_PROJECT_ID.iam.gserviceaccount.com \
+       --project="YOUR_PROJECT_ID" \
        --role="roles/iam.workloadIdentityUser" \
-       --member="serviceAccount:project-0f0650fd-50cf-4f08-86c.svc.id.goog[external-secrets/external-secrets]"
+       --member="serviceAccount:YOUR_PROJECT_ID.svc.id.goog[external-secrets/external-secrets]"
    ```
 
 ---
@@ -63,7 +63,7 @@ Konfiguriere die sichere, schlüssellose GCP-Authentifizierung für dein Projekt
    ```
 
 2. **Wende den Secret Store an:**
-   Aktualisiere die Projekt-ID im Manifest `/kubernetes/eso/secret-store.yaml` auf `project-0f0650fd-50cf-4f08-86c` und wende es an:
+   Aktualisiere die Projekt-ID im Manifest `/kubernetes/eso/secret-store.yaml` auf `YOUR_PROJECT_ID` und wende es an:
    ```bash
    kubectl apply -f kubernetes/eso/secret-store.yaml
    ```

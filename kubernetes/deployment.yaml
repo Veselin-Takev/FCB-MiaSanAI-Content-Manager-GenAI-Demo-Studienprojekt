@@ -17,7 +17,8 @@ spec:
     spec:
       containers:
         - name: application
-          image: gcr.io/fcb-media-prod/miasanai:latest
+          image: <registry>/YOUR_PROJECT_ID/miasanai:1.1.2
+          # Replace with the immutable image digest produced by the deployment build before rollout.
           ports:
             - containerPort: 3000
           volumeMounts:
