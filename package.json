@@ -3,7 +3,7 @@
   "description": "MiaSanAI – FC Bayern AI Content Manager: KI-gestützte, markenkonforme Content-Produktion (React 19 + Express + Google Gemini).",
   "private": true,
   "version": "1.1.2",
-  "license": "MIT",
+  "license": "UNLICENSED",
   "type": "module",
   "engines": {
     "node": ">=20"
